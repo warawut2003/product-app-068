@@ -14,19 +14,36 @@ datasource db {
 }
 
 model Product{
-  id String @id @default(uuid())
+  p_id String @id @default(uuid())
+  catagoryId String
   name String
   description String?
   price Float @default(0.0)
+  imageUrl String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  category Category @relation(fields: [catagoryId], references: [cgr_id]) 
   orders Order[]
 }
 
 model Order{
-  id String @id @default(uuid())
+  order_id String @id @default(uuid())
   productId String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  product Product @relation(fields: [productId], references: [id])
+  product Product @relation(fields: [productId], references: [p_id])
+}
+
+model User{
+  u_id String @id @default(uuid())
+  name String
+  email String @unique
+  password String
+  createdAt DateTime @default(now())
+}
+
+model Category{
+  cgr_id String @id @default(uuid())
+  cge_name String
+  Products Product[]
 }
